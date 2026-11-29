@@ -125,7 +125,7 @@ Experiment 5 (im Plan bedingt) ist gemessen: Aaug und Amix je 8 000 Schritte × 
 
 ## Verifikation
 
-**233 Tests in 18 Dateien** (ein Prozess, rund 65 bis 80 s je nach Last, ohne xdist; größte Einzelläufe: Einzelknopf bei n = 200 am Reglermaximum und die Presets bei n = 100 und n = 200). Zusammensetzung:
+**238 Tests in 18 Dateien** (ein Prozess, rund 65 bis 80 s je nach Last, ohne xdist; größte Einzelläufe: Einzelknopf bei n = 200 am Reglermaximum und die Presets bei n = 100 und n = 200). Zusammensetzung:
 
 * **Gradienten-Check zuerst und dauerhaft:** Zeigernetz (d = 8, n = 6, normierte Eingabe) und Merkmalsnetz (Politikverlust bei fester Skala) gegen zentrale endliche Differenzen, relative Abweichung unter 1e-6 (`tests/test_oracle_netz_fremde_instanzen.py`).
 * **Orakel** (anderer Rechenweg): Held-Karp gegen Aufzählung (n = 5 bis 8, je 20 Instanzen) und gegen CP-SAT (n = 12); die Referenz der Guided Local Search gegen Held-Karp bei n = 12; die sieben Merkmale in Vektorfassung gegen die Schleifenfassung (20 Instanzen, drei Schritte); der Vorwärtspass des Zeigernetzes gegen eine Fassung in reinem Python mit `math` (n = 5, d = 4); Zählung der Merkmalszeilen und Vergleiche (n(n−1)/2); Bootstrap-Intervall gegen das t-Intervall; **Testmenge und Trainingsmenge getrennt** (keine gemeinsamen Orte); Vektorziehung gleich 50 Einzelziehungen des skalaren SplitMix64.
